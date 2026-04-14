@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YourAlchemiChef — Login</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="logo" href="Home.html"><span class="logo-badge">Y</span><span>YourAlchemiChef</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="Home.html" class="nav-pill">Home</a>
+          <a href="Recipe.html" class="nav-pill">Recipe</a>
+          <a href="MealPlans.html" class="nav-pill">Meal Plan</a>
+          <a href="About.html" class="nav-pill">About</a>
+          <a href="Blogs.html" class="nav-pill">Blogs</a>
+          <a href="Community.html" class="nav-pill">Community</a>
+        </nav>
+        <div class="navbar-right">
+          <div class="search-bar" role="search">
+            <input class="search-input" type="search" placeholder="Search recipes, ingredients…" />
+            <button class="icon-btn" type="button" data-action="header-search" aria-label="Search">🔎</button>
+          </div>
+          <a class="auth-btn" href="Home.html">Back</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card" style="max-width: 720px; margin: 0 auto; padding: 22px; background: rgba(17, 24, 39, 0.65); color: #fff">
+        <h1 style="margin: 0 0 18px; text-align: center; font-size: 44px">Login / Register</h1>
+
+        <button class="btn" id="btnGoogle" style="width: 100%; background: #d946ef; color: #fff; font-size: 20px; padding: 18px; border-radius: 16px">
+          Connect with Google
+        </button>
+
+        <div style="height: 14px"></div>
+
+        <button class="btn" id="btnApple" style="width: 100%; background: #111; color: #fff; font-size: 20px; padding: 18px; border-radius: 16px">
+          Connect with Apple
+        </button>
+
+        <div style="display: flex; align-items: center; gap: 12px; margin: 22px 0">
+          <div style="flex: 1; height: 2px; background: rgba(255, 255, 255, 0.35)"></div>
+          <div style="font-weight: 900">Or</div>
+          <div style="flex: 1; height: 2px; background: rgba(255, 255, 255, 0.35)"></div>
+        </div>
+
+        <input class="input" id="email" type="email" placeholder="Email Address" style="padding: 18px; font-size: 18px" />
+
+        <div style="height: 14px"></div>
+
+        <button class="btn btn-primary" id="btnEmail" style="width: 100%; font-size: 20px; padding: 18px; border-radius: 16px">
+          Continue with Email
+        </button>
+
+        <div id="loginStatus"></div>
+
+        <p style="margin: 16px 0 0; text-align: center; color: rgba(255, 255, 255, 0.8)">
+          By continuing, you agree to our
+          <a href="#" id="termsLink" style="color: #c4b5fd; font-weight: 900">terms of use</a>
+          and
+          <a href="#" id="privacyLink" style="color: #c4b5fd; font-weight: 900">privacy policy</a>.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="login.js"></script>
+  </body>
+</html>
+

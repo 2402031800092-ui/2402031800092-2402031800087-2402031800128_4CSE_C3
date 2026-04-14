@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YourAlchemiChef — Blogs</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="logo" href="Home.html"><span class="logo-badge">Y</span><span>YourAlchemiChef</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="Home.html" class="nav-pill">Home</a>
+          <a href="Recipe.html" class="nav-pill">Recipe</a>
+          <a href="MealPlans.html" class="nav-pill">Meal Plan</a>
+          <a href="About.html" class="nav-pill">About</a>
+          <a href="Blogs.html" class="nav-pill">Blogs</a>
+          <a href="Community.html" class="nav-pill">Community</a>
+        </nav>
+        <div class="navbar-right">
+          <div class="search-bar" role="search">
+            <input class="search-input" type="search" placeholder="Search recipes, ingredients…" />
+            <button class="icon-btn" type="button" data-action="header-search" aria-label="Search">🔎</button>
+          </div>
+          <a class="auth-btn" href="Profile.html">Profile</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card" style="padding: 14px; background: linear-gradient(90deg,#7c3aed 0%, #f97316 55%, #22c55e 100%); color:#fff">
+        <div class="chips" id="blogChips" aria-label="Categories">
+          <!-- populated by JS -->
+        </div>
+      </section>
+
+      <div style="height: 12px"></div>
+
+      <section class="row cols-4" id="blogGrid"></section>
+
+      <div style="height: 12px"></div>
+
+      <section class="card" style="padding: 14px; background: rgba(17,24,39,.55); color:#fff; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+        <div style="font-weight:900; font-size:22px">What to make today</div>
+        <button class="btn btn-primary" type="button" id="getRecipeBtn" style="background:#2563eb">Get The Recipe</button>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-label="Blog recipe">
+        <div class="modal-header">
+          <h3 class="modal-title">Recipe</h3>
+          <div style="display:flex; gap:8px">
+            <button class="btn btn-ghost" type="button" data-action="modal-minimize">Shrink</button>
+            <button class="btn btn-ghost" type="button" data-action="modal-close">Close</button>
+          </div>
+        </div>
+        <div class="modal-body"></div>
+      </div>
+    </div>
+    <div class="mini-tab">
+      <button class="btn btn-primary" type="button">Open recipe</button>
+    </div>
+
+    <script type="module" src="blogs.js"></script>
+  </body>
+</html>
+

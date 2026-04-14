@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YourAlchemiChef — Community Hub</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="logo" href="Home.html"><span class="logo-badge">Y</span><span>YourAlchemiChef</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="Home.html" class="nav-pill">Home</a>
+          <a href="Recipe.html" class="nav-pill">Recipe</a>
+          <a href="MealPlans.html" class="nav-pill">Meal Plan</a>
+          <a href="About.html" class="nav-pill">About</a>
+          <a href="Blogs.html" class="nav-pill">Blogs</a>
+          <a href="Community.html" class="nav-pill">Community</a>
+        </nav>
+        <div class="navbar-right">
+          <div class="search-bar" role="search">
+            <input class="search-input" type="search" placeholder="Search recipes, ingredients…" />
+            <button class="icon-btn" type="button" data-action="header-search" aria-label="Search">🔎</button>
+          </div>
+          <a class="auth-btn" href="Profile.html">Profile</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hub">
+        <div class="hub-grid">
+          <aside class="sidebar">
+            <div style="font-size:30px; font-weight:900; color:#6d28d9; margin:6px">what’s fresh?</div>
+            <h3>Filters</h3>
+            <div class="side-item" data-view="activity">Activity</div>
+            <div class="side-item" data-view="recipes">Recipes</div>
+            <div class="side-item" data-view="photos">Photos</div>
+            <div class="side-item" data-view="reviews">Reviews</div>
+            <div class="side-item" data-view="tweaks">Tweaks</div>
+            <div class="side-item" data-view="questions">Questions</div>
+            <div class="side-item" data-view="follows">Follows</div>
+          </aside>
+
+          <section class="feed">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:6px">
+              <h2 id="hubTitle" style="margin:0">All Activity</h2>
+              <button class="btn btn-ghost" type="button" id="hubActionBtn" style="display:none">Ask a question</button>
+            </div>
+
+            <div id="hubList"></div>
+
+            <div style="display:flex; justify-content:center; padding:12px">
+              <button class="btn btn-primary" type="button" id="loadMoreBtn" style="background:#60a5fa">LOAD MORE</button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-label="Community item">
+        <div class="modal-header">
+          <h3 class="modal-title">Details</h3>
+          <div style="display:flex; gap:8px">
+            <button class="btn btn-ghost" type="button" data-action="modal-minimize">Minimize</button>
+            <button class="btn btn-ghost" type="button" data-action="modal-close">Close</button>
+          </div>
+        </div>
+        <div class="modal-body"></div>
+      </div>
+    </div>
+    <div class="mini-tab">
+      <button class="btn btn-primary" type="button">Open</button>
+    </div>
+
+    <script type="module" src="communityHub.js"></script>
+  </body>
+</html>
+

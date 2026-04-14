@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YourAlchemiChef — Profile</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="logo" href="Home.html"><span class="logo-badge">Y</span><span>YourAlchemiChef</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="Home.html" class="nav-pill">Home</a>
+          <a href="Recipe.html" class="nav-pill">Recipe</a>
+          <a href="MealPlans.html" class="nav-pill">Meal Plan</a>
+          <a href="About.html" class="nav-pill">About</a>
+          <a href="Blogs.html" class="nav-pill">Blogs</a>
+          <a href="Community.html" class="nav-pill">Community</a>
+        </nav>
+        <div class="navbar-right">
+          <div class="search-bar" role="search">
+            <input class="search-input" type="search" placeholder="Search recipes, ingredients…" />
+            <button class="icon-btn" type="button" data-action="header-search" aria-label="Search">🔎</button>
+          </div>
+          <a class="auth-btn" href="Login.html" id="authCta">Login</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card" style="padding: 18px; background: linear-gradient(90deg, #f59e0b 0%, #22c55e 100%); color: #fff">
+        <h1 style="margin: 0; font-size: 44px; text-align: center">My Account</h1>
+      </section>
+
+      <div style="height: 16px"></div>
+
+      <div class="row cols-2">
+        <aside class="card" style="padding: 14px; background: rgba(17,24,39,.9); color: #fff">
+          <div style="display:flex; align-items:center; gap:12px; padding:10px">
+            <div class="avatar" id="profileAvatar" style="width:52px;height:52px">U</div>
+            <div>
+              <div style="font-weight: 900" id="profileUserId">User</div>
+              <div style="color: rgba(255,255,255,.7); font-size: 12px" id="profileEmail"></div>
+            </div>
+          </div>
+
+          <div style="margin-top: 10px; display:flex; flex-direction:column; gap:6px">
+            <button class="btn btn-ghost" type="button">Dashboard</button>
+            <button class="btn btn-ghost" type="button">Favorite Recipes</button>
+            <button class="btn btn-ghost" type="button">Recipe History</button>
+            <button class="btn btn-ghost" type="button">Meal Plans</button>
+            <button class="btn btn-ghost" type="button">Personal Profile</button>
+            <button class="btn" type="button" id="logoutBtn" style="background:#111;color:#fff">Logout</button>
+          </div>
+        </aside>
+
+        <section style="display:flex; flex-direction:column; gap:14px">
+          <div class="card" style="padding: 12px; background: rgba(255,255,255,.85)">
+            <div class="row cols-3">
+              <div class="card" style="padding: 12px; box-shadow:none; border:1px solid rgba(17,24,39,.08)">
+                <div style="font-weight:900; color:var(--muted)">CREDITS USED</div>
+                <div style="font-weight:900; font-size:22px"><span id="creditsUsed">0</span> <span style="font-size:14px;color:var(--muted)">of 15</span></div>
+                <div style="font-size:12px;color:var(--muted)">resets weekly</div>
+              </div>
+              <div class="card" style="padding: 12px; box-shadow:none; border:1px solid rgba(17,24,39,.08)">
+                <div style="font-weight:900; color:var(--muted)">RECIPES</div>
+                <div style="font-weight:900; font-size:22px"><span id="recipesCount">0</span> <span style="font-size:14px;color:var(--muted)">recipes</span></div>
+                <button class="link-btn" type="button" id="viewRecipes">view recipes</button>
+              </div>
+              <div class="card" style="padding: 12px; box-shadow:none; border:1px solid rgba(17,24,39,.08)">
+                <div style="font-weight:900; color:var(--muted)">MEAL PLANS</div>
+                <div style="font-weight:900; font-size:22px"><span id="plansCount">0</span> <span style="font-size:14px;color:var(--muted)">plans</span></div>
+                <button class="link-btn" type="button" id="viewPlans">view plans</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 14px; background: rgba(17,24,39,.06)">
+            <div style="font-weight: 900; margin-bottom: 10px" id="greeting">Hey! Let’s make something…</div>
+            <textarea class="input" id="profilePrompt" style="min-height: 110px" placeholder="Generate something…"></textarea>
+            <div style="display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:10px">
+              <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+                <span style="color:var(--muted); font-weight:900">tools</span>
+                <button class="btn btn-ghost" type="button" id="pToolRecipe">Recipe Creator</button>
+                <button class="btn btn-ghost" type="button" id="pToolMeal">Meal Planner</button>
+              </div>
+              <button class="btn btn-primary" type="button" id="profileSubmit">Submit</button>
+            </div>
+            <div id="profileGenResult"></div>
+          </div>
+
+          <div class="card" style="padding: 14px">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap">
+              <h2 style="margin:0">Personal Profile</h2>
+              <div id="publicModePill" style="display:none; font-weight:900; color:var(--muted)">Public profile</div>
+            </div>
+
+            <div class="row cols-2" style="margin-top: 10px">
+              <div>
+                <label style="font-weight:900">Name</label>
+                <input class="input" id="nameInput" placeholder="Your name" />
+              </div>
+              <div>
+                <label style="font-weight:900">Username</label>
+                <input class="input" id="usernameInput" placeholder="Username" />
+              </div>
+            </div>
+
+            <div style="margin-top: 10px">
+              <label style="font-weight:900">Email</label>
+              <input class="input" id="emailInput" disabled />
+              <div style="font-size:12px;color:var(--muted);margin-top:6px">Your email address cannot be changed.</div>
+            </div>
+
+            <div style="margin-top: 10px; display:flex; align-items:center; gap:10px">
+              <input type="checkbox" id="newsCheck" />
+              <label for="newsCheck" style="font-weight:900">Receive news, tips, and updates</label>
+            </div>
+
+            <div style="margin-top: 10px">
+              <div style="font-weight:900; margin-bottom:6px">Unit Preferences</div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap">
+                <button class="btn btn-ghost" type="button" id="unitImperial">Imperial</button>
+                <button class="btn btn-ghost" type="button" id="unitMetric">Metric</button>
+              </div>
+            </div>
+
+            <div style="margin-top: 10px">
+              <label style="font-weight:900">Additional Notes</label>
+              <textarea class="input" id="notesInput" style="min-height: 90px" placeholder="Allergies, preferences, etc."></textarea>
+            </div>
+
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top: 12px">
+              <button class="btn btn-ghost" type="button" id="followBtn" style="display:none">Follow</button>
+              <button class="btn btn-primary" type="button" id="saveProfileBtn">Save Profile</button>
+            </div>
+
+            <div id="profileStatus"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="profile.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YourAlchemiChef — Community</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="logo" href="Home.html"><span class="logo-badge">Y</span><span>YourAlchemiChef</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="Home.html" class="nav-pill">Home</a>
+          <a href="Recipe.html" class="nav-pill">Recipe</a>
+          <a href="MealPlans.html" class="nav-pill">Meal Plan</a>
+          <a href="About.html" class="nav-pill">About</a>
+          <a href="Blogs.html" class="nav-pill">Blogs</a>
+          <a href="Community.html" class="nav-pill">Community</a>
+        </nav>
+        <div class="navbar-right">
+          <div class="search-bar" role="search">
+            <input class="search-input" type="search" placeholder="Search recipes, ingredients…" />
+            <button class="icon-btn" type="button" data-action="header-search" aria-label="Search">🔎</button>
+          </div>
+          <a class="auth-btn" href="Profile.html">Profile</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card" style="padding: 20px; background: linear-gradient(90deg,#f97316 0%, #22c55e 50%, #ec4899 100%); color:#fff">
+        <h1 style="margin:0; font-size: 38px; text-align:center">Fresh from Our Community</h1>
+      </section>
+
+      <div style="height: 12px"></div>
+
+      <section class="row cols-2" id="freshGrid"></section>
+
+      <div style="display:flex; justify-content:flex-end; margin-top: 10px">
+        <button class="btn btn-primary" id="viewAllBtn" type="button" style="background:#2563eb">View All</button>
+      </div>
+    </main>
+
+    <script type="module" src="community.js"></script>
+  </body>
+</html>
+

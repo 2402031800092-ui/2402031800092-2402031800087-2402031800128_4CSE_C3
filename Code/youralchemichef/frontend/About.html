@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YourAlchemiChef — About</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="logo" href="Home.html"><span class="logo-badge">Y</span><span>YourAlchemiChef</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="Home.html" class="nav-pill">Home</a>
+          <a href="Recipe.html" class="nav-pill">Recipe</a>
+          <a href="MealPlans.html" class="nav-pill">Meal Plan</a>
+          <a href="About.html" class="nav-pill">About</a>
+          <a href="Blogs.html" class="nav-pill">Blogs</a>
+          <a href="Community.html" class="nav-pill">Community</a>
+        </nav>
+        <div class="navbar-right">
+          <div class="search-bar" role="search">
+            <input class="search-input" type="search" placeholder="Search recipes, ingredients…" />
+            <button class="icon-btn" type="button" data-action="header-search" aria-label="Search">🔎</button>
+          </div>
+          <a class="auth-btn" href="Profile.html">Profile</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card" style="padding: 26px; color:#fff; background: linear-gradient(90deg,#0ea5e9 0%, #22c55e 100%)">
+        <h1 style="margin:0; font-size: 38px; text-align:center">Empowering the Food Industry with AI Tools</h1>
+        <p style="margin:10px auto 0; max-width:920px; text-align:center; color:rgba(255,255,255,.92); font-weight:700">
+          YourAlchemiChef offers fast recipe ideas, meal plans, and community inspiration — built to be backend-ready when you connect your API.
+        </p>
+      </section>
+
+      <div style="height: 14px"></div>
+
+      <section class="card" style="padding: 18px; background: rgba(187,247,208,.75)">
+        <h2 style="margin:0; text-align:center; font-size: 34px">Our Mission</h2>
+        <p style="margin:10px auto 0; max-width:900px; text-align:center; color:rgba(17,24,39,.8); font-weight:800">
+          We believe cooking should be accessible, enjoyable, and personalized for everyone — powered by thoughtful AI and a supportive community.
+        </p>
+      </section>
+
+      <div style="height: 14px"></div>
+
+      <section class="row cols-4">
+        <div class="card" style="padding: 16px; background: rgba(191,219,254,.75)">
+          <div style="font-weight:900; text-align:center; font-size:18px">Personalized Nutrition</div>
+          <p style="color:rgba(17,24,39,.75); font-weight:800; text-align:center">Tailored to dietary needs, preferences, and goals.</p>
+        </div>
+        <div class="card" style="padding: 16px; background: rgba(191,219,254,.75)">
+          <div style="font-weight:900; text-align:center; font-size:18px">Instant Results</div>
+          <p style="color:rgba(17,24,39,.75); font-weight:800; text-align:center">Complete ideas in seconds, not hours.</p>
+        </div>
+        <div class="card" style="padding: 16px; background: rgba(191,219,254,.75)">
+          <div style="font-weight:900; text-align:center; font-size:18px">Reduce Food Waste</div>
+          <p style="color:rgba(17,24,39,.75); font-weight:800; text-align:center">Turn leftovers into delicious meals.</p>
+        </div>
+        <div class="card" style="padding: 16px; background: rgba(191,219,254,.75)">
+          <div style="font-weight:900; text-align:center; font-size:18px">AI‑Powered</div>
+          <p style="color:rgba(17,24,39,.75); font-weight:800; text-align:center">Understands cooking science and flavor profiles.</p>
+        </div>
+      </section>
+
+      <div style="height: 14px"></div>
+
+      <section class="card" style="padding: 26px; color:#fff; background: linear-gradient(90deg,#0f766e 0%, #22c55e 100%)">
+        <h2 style="margin:0; text-align:center; font-size: 30px">Ready to Transform Your Cooking?</h2>
+        <p style="margin:10px auto 0; max-width:860px; text-align:center; color:rgba(255,255,255,.92); font-weight:700">
+          Join our community of home cooks. Start creating personalized recipes that fit your life.
+        </p>
+        <div style="display:flex; justify-content:center; margin-top: 14px">
+          <button class="btn btn-primary" id="tryBtn" type="button" style="padding:14px 20px; border-radius:16px; background:#2563eb">
+            Try Your Alchemi Chef Now
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="about.js"></script>
+  </body>
+</html>
+

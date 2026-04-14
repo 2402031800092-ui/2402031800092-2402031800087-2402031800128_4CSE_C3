@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YourAlchemiChef — Home</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="logo" href="Home.html" aria-label="YourAlchemiChef Home">
+          <span class="logo-badge">Y</span>
+          <span>YourAlchemiChef</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="Home.html" class="nav-pill">Home</a>
+          <a href="Recipe.html" class="nav-pill">Recipe</a>
+          <a href="MealPlans.html" class="nav-pill">Meal Plan</a>
+          <a href="About.html" class="nav-pill">About</a>
+          <a href="Blogs.html" class="nav-pill">Blogs</a>
+          <a href="Community.html" class="nav-pill">Community</a>
+        </nav>
+
+        <div class="navbar-right">
+          <div class="search-bar" role="search">
+            <input class="search-input" type="search" placeholder="Search recipes, ingredients…" />
+            <button class="icon-btn" type="button" data-action="header-search" aria-label="Search">
+              🔎
+            </button>
+          </div>
+          <a class="auth-btn" href="Login.html">Login</a>
+          <a class="auth-btn" href="Login.html">Sign Up</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Create Custom Recipes & Meal Plans</h1>
+        <p>
+          Type your idea, ingredients, or dietary needs. For your presentation, we’ll simulate “AI generation” and
+          optional publishing to Blogs.
+        </p>
+
+        <div class="card" style="padding: 14px">
+          <textarea
+            class="input"
+            id="homePrompt"
+            style="min-height: 140px; resize: vertical"
+            placeholder="Describe your recipe idea or meal plan…"
+          ></textarea>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px">
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+              <span style="color: var(--muted); font-weight: 900">tools</span>
+              <button class="btn btn-ghost" type="button" id="toolRecipe">Recipe Creator</button>
+              <button class="btn btn-ghost" type="button" id="toolMeal">Meal Planner</button>
+            </div>
+            <button class="btn btn-primary" type="button" id="homeSubmit">Submit</button>
+          </div>
+
+          <div id="publishPrompt" style="display: none; margin-top: 12px">
+            <div class="card" style="padding: 12px; background: rgba(17,24,39,.04)">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap">
+                <label style="display:flex; align-items:center; gap:10px; font-weight:900">
+                  <input type="checkbox" id="publishToggle" />
+                  Publish to Blogs
+                </label>
+                <label style="display:flex; align-items:center; gap:10px; font-weight:900">
+                  <input type="checkbox" id="publishRemember" />
+                  Always / Don’t ask again
+                </label>
+              </div>
+              <div style="display:flex; gap:10px; margin-top:10px; justify-content:flex-end">
+                <button class="btn btn-ghost" type="button" id="publishSkip">Continue</button>
+                <button class="btn btn-primary" type="button" id="publishConfirm">Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="homeResult" style="margin-top: 14px"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-label="Modal">
+        <div class="modal-header">
+          <h3 class="modal-title">Details</h3>
+          <div style="display:flex; gap:8px">
+            <button class="btn btn-ghost" type="button" data-action="modal-minimize">Minimize</button>
+            <button class="btn btn-ghost" type="button" data-action="modal-close">Close</button>
+          </div>
+        </div>
+        <div class="modal-body"></div>
+      </div>
+    </div>
+    <div class="mini-tab" style="display:none; position:fixed; right:18px; bottom:18px; z-index:1200">
+      <button class="btn btn-primary" type="button">Open recipe</button>
+    </div>
+
+    <script type="module" src="home.js"></script>
+  </body>
+</html>
+

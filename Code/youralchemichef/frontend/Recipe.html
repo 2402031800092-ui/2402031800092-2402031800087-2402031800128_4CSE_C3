@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YourAlchemiChef — Recipes</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="logo" href="Home.html"><span class="logo-badge">Y</span><span>YourAlchemiChef</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="Home.html" class="nav-pill">Home</a>
+          <a href="Recipe.html" class="nav-pill">Recipe</a>
+          <a href="MealPlans.html" class="nav-pill">Meal Plan</a>
+          <a href="About.html" class="nav-pill">About</a>
+          <a href="Blogs.html" class="nav-pill">Blogs</a>
+          <a href="Community.html" class="nav-pill">Community</a>
+        </nav>
+        <div class="navbar-right">
+          <div class="search-bar" role="search">
+            <input class="search-input" type="search" placeholder="Search recipes, ingredients…" />
+            <button class="icon-btn" type="button" data-action="header-search" aria-label="Search">🔎</button>
+          </div>
+          <a class="auth-btn" href="Profile.html">Profile</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card" style="padding: 20px; background: rgba(255,255,255,.75)">
+        <div style="text-align:center; padding: 18px; border-radius: 16px; background: linear-gradient(90deg,#fde68a 0%, #d9f99d 50%, #bbf7d0 100%)">
+          <h1 style="margin:0; font-size: 34px; letter-spacing:.06em">ALL RECIPES</h1>
+          <div style="color:var(--muted); font-weight:800; margin-top:6px">Recently trending + filterable tags</div>
+        </div>
+
+        <div style="height: 16px"></div>
+
+        <div class="row cols-2">
+          <aside class="card" style="padding: 14px; background: rgba(163,230,53,.35)">
+            <div style="font-weight:900; margin-bottom:8px">Search</div>
+            <input class="input" id="sideQuery" placeholder="Search…" />
+            <div style="height:10px"></div>
+            <button class="btn btn-primary" id="sideSearchBtn" type="button" style="width:100%">Search</button>
+
+            <div style="height: 16px"></div>
+            <div style="font-weight:900; margin-bottom:8px">Filter</div>
+            <label style="display:flex; justify-content:space-between; font-weight:900; font-size:12px; color:var(--muted)">
+              <span>max ingredients</span><span id="maxIngLabel">N/A</span>
+            </label>
+            <input id="maxIng" type="range" min="1" max="20" value="20" style="width:100%" />
+            <div style="height: 10px"></div>
+            <label style="display:flex; align-items:center; gap:10px; font-weight:900">
+              <input type="checkbox" id="verifiedOnly" />
+              human verified
+            </label>
+
+            <div style="height: 10px"></div>
+            <div style="font-weight:900; margin-bottom:6px">Rating</div>
+            <div id="ratingStars" style="display:flex; gap:6px; font-size:18px; cursor:pointer; user-select:none">
+              <span data-star="1">☆</span><span data-star="2">☆</span><span data-star="3">☆</span><span data-star="4">☆</span><span data-star="5">☆</span>
+            </div>
+
+            <div style="height: 12px"></div>
+            <button class="btn btn-ghost" id="applyFilters" type="button" style="width:100%; font-weight:900">Filter</button>
+          </aside>
+
+          <section>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap">
+              <div style="font-weight:900">RECENTLY TRENDING</div>
+              <div id="activeFilter" style="color:var(--muted); font-weight:900"></div>
+            </div>
+            <div class="row cols-3" id="recipeGrid" style="margin-top: 10px"></div>
+
+            <div style="height: 14px"></div>
+            <div class="card" style="padding: 14px; background: rgba(34,197,94,.18)">
+              <div style="font-weight:900; margin-bottom:8px">Keyword cloud</div>
+              <div id="tagCloud" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-label="Recipe details">
+        <div class="modal-header">
+          <h3 class="modal-title">Recipe</h3>
+          <div style="display:flex; gap:8px">
+            <button class="btn btn-ghost" type="button" data-action="modal-minimize">Minimize</button>
+            <button class="btn btn-ghost" type="button" data-action="modal-close">Close</button>
+          </div>
+        </div>
+        <div class="modal-body"></div>
+      </div>
+    </div>
+    <div class="mini-tab" style="display:none; position:fixed; right:18px; bottom:18px; z-index:1200">
+      <button class="btn btn-primary" type="button">Open recipe</button>
+    </div>
+
+    <script type="module" src="recipe.js"></script>
+  </body>
+</html>
+
